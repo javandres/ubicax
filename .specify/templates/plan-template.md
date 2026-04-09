@@ -31,7 +31,29 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+Per `.specify/memory/constitution.md` (UBICA):
+
+- **Tenant isolation**: Feature design states how every read/write and auth path
+  resolves and enforces `business_id` (or equivalent); no cross-tenant data paths
+  for tenant-owned content.
+- **Stack fit**: UI in Next.js, API in NestJS, Postgres + PostGIS + pgvector,
+  object storage for blobs, worker for async AI/indexing—unless this plan
+  documents a justified exception in Complexity Tracking.
+- **Site identity**: Any directory URL, subdomain, or custom-domain behavior
+  defines resolution to `business_id` before theme, content, or chat config.
+- **Chat / knowledge**: Retrieval and embeddings scoped per business; pipeline
+  hooks for content change if the feature touches public business data used by
+  the bot.
+- **MVP scope**: V1 features align with constitution (map-centric directory,
+  location-aware discovery, search + geo, **SEO fundamentals**, profile,
+  chatbot, templated sites, auto subdomain, basic dashboard); deferred items
+  (custom domain, billing, etc.) are not snuck in without explicit spec upgrade.
+- **Map & search**: Guide features define PostGIS-backed location model, spatial
+  query patterns, and how text/semantic search combines with geo; events and
+  promotions are first-class in architecture when the spec includes them.
+- **SEO**: Public-facing work defines crawlable rendering, canonical URLs,
+  metadata and structured data for affected page types, sitemap/robots impact,
+  and duplicate-URL rules across hosts vs directory paths (per Principle VII).
 
 ## Project Structure
 

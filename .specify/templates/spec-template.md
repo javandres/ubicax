@@ -82,6 +82,13 @@
   Fill them out with the right functional requirements.
 -->
 
+### UBICA alignment *(when the feature touches public web, guide, map, chat, or domains)*
+
+Tie functional requirements to `.specify/memory/constitution.md`: **tenant**
+ isolation (`business_id`), **site resolution** (host/slug), **geo and
+ directory search** where listings or map matter, and **SEO** (crawlable pages,
+ canonical URLs, metadata, sitemap/robots) for any new or changed public URLs.
+
 ### Functional Requirements
 
 - **FR-001**: System MUST [specific capability, e.g., "allow users to create accounts"]

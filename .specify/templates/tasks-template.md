@@ -22,6 +22,8 @@ description: "Task list template for feature implementation"
 
 - **Single project**: `src/`, `tests/` at repository root
 - **Web app**: `backend/src/`, `frontend/src/`
+- **UBICA monorepo (default target)**: `apps/web/` (Next.js), `apps/api/`
+  (NestJS), `apps/worker/`, `packages/*` — adjust task paths to match plan.md
 - **Mobile**: `api/src/`, `ios/src/` or `android/src/`
 - Paths shown below assume single project - adjust based on plan.md structure
 
@@ -68,6 +70,8 @@ Examples of foundational tasks (adjust based on your project):
 - [ ] T007 Create base models/entities that all stories depend on
 - [ ] T008 Configure error handling and logging infrastructure
 - [ ] T009 Setup environment configuration management
+- [ ] T009b [P] For new public routes/pages: metadata, canonical, and
+  sitemap/robots impact per constitution (Principle VII)
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
