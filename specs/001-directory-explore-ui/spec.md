@@ -1,179 +1,202 @@
-# Feature Specification: Directory explore & city guide (mock data)
+# Especificación de funcionalidad: Exploración del directorio y guía por ciudad
 
-**Feature Branch**: `[###-directory-explore-ui]`  
-**Created**: 2026-04-09  
-**Status**: Draft  
-**Input**: User description: "I am building the main page for UBICa the modern buisiness directory I want it to look sleek and modern, something that would stand out. should have a main country explore page, that will expose the available cities, each city will have a city guide page could swip between map oriented or informative oriented, a chat like interface where the user can search addresses, businesses, events, etc, the data is mocked for now, you dont need to pull data fom external resources"
+**Rama de funcionalidad**: `[###-directory-explore-ui]`  
+**Creado**: 2026-04-09  
+**Estado**: Borrador  
+**Entrada**: Descripción de usuario: experiencia principal de UBICA como directorio moderno de negocios y guía urbana; página de exploración por país con ciudades disponibles; página de guía por ciudad con alternancia entre vista orientada al mapa y vista informativa; interfaz tipo chat para buscar direcciones, negocios, eventos, etc.
 
-## User Scenarios & Testing *(mandatory)*
+## Escenarios de usuario y pruebas *(obligatorio)*
 
-### User Story 1 - Land on UBICA and explore cities (Priority: P1)
+### Historia de usuario 1 - Llegar a UBICA y explorar ciudades (Prioridad: P1)
 
-A visitor opens the product’s main entry experience, understands what UBICA is,
-and reaches a country-level explore view that lists available cities. They
-select a city and arrive at that city’s guide entry point.
+Un visitante abre la experiencia de entrada del producto, entiende qué es UBICA y
+accede a una vista de exploración a nivel **país** que lista las **ciudades
+disponibles**. Selecciona una ciudad y llega al punto de entrada de la **guía
+de esa ciudad**.
 
-**Why this priority**: Without a clear home-to-country-to-city path, the rest of
-the guide (map, info layouts, search) has no context; this is the primary funnel.
+**Por qué esta prioridad**: Sin un recorrido claro inicio → país → ciudad, el
+resto de la guía (mapa, vistas, búsqueda) carece de contexto; es el embudo
+principal.
 
-**Independent Test**: Using only mocked content, a tester can go from the main
-page to a specific city’s guide without using map mode or chat.
+**Prueba independiente**: Un evaluador puede ir de la página principal a la
+guía de una ciudad concreta sin depender del modo mapa ni del chat.
 
-**Acceptance Scenarios**:
+**Escenarios de aceptación**:
 
-1. **Given** the visitor is on the main page, **When** they scan the page,
-   **Then** they see a modern, distinctive presentation of UBICA as a business
-   and city directory and a clear path to explore by location.
-2. **Given** the visitor chooses to explore by country, **When** they view the
-   country explore page, **Then** they see all cities offered for that country
-   (from mocked data) with enough detail to choose one.
-3. **Given** the visitor selects a city, **When** the city guide loads,
-   **Then** they see city-relevant mocked content (name, summary, and entry into
-   guide features).
-
----
-
-### User Story 2 - City guide: map-led vs informative-led view (Priority: P2)
-
-On a city guide page, the visitor switches between a **map-oriented** layout
-(emphasis on geographic exploration) and an **informative-oriented** layout
-(emphasis on lists, highlights, and readable city information). The active mode
-is obvious and easy to change.
-
-**Why this priority**: The dual mode differentiates the guide for map-first vs
-browse-first visitors without requiring separate products.
-
-**Independent Test**: From a city guide URL or state, toggle both modes and
-confirm layout emphasis changes while city context stays the same.
-
-**Acceptance Scenarios**:
-
-1. **Given** the visitor is on a city guide page, **When** they choose the
-   map-oriented mode, **Then** the map is the primary focal area and supporting
-   information is secondary but still reachable.
-2. **Given** the visitor is on a city guide page, **When** they choose the
-   informative-oriented mode, **Then** structured information (sections, lists,
-   highlights) is primary and map support is available without dominating the
-   view.
-3. **Given** the visitor switches modes, **When** they switch back,
-   **Then** the city context and mocked listings remain consistent (no
-   contradictory data between modes).
+1. **Dado** que el visitante está en la página principal, **cuando** recorre la
+   pantalla, **entonces** ve una presentación moderna y distintiva de UBICA como
+   directorio y guía urbana y un camino claro hacia la exploración por ubicación.
+2. **Dado** que el visitante elige explorar por país, **cuando** ve la página de
+   exploración del país, **entonces** ve todas las ciudades ofrecidas para ese
+   país con información suficiente para elegir una.
+3. **Dado** que el visitante selecciona una ciudad, **cuando** carga la guía de
+   la ciudad, **entonces** ve contenido pertinente a esa ciudad (nombre, resumen
+   y acceso a las funciones de la guía).
 
 ---
 
-### User Story 3 - Chat-like discovery search (Priority: P3)
+### Historia de usuario 2 - Guía de ciudad: vista mapa frente a vista informativa (Prioridad: P2)
 
-The visitor uses a conversational, chat-style interface to look up **addresses**,
-**businesses**, **events**, and related guide content. Results are drawn from the
-same mocked dataset (no live external APIs). Empty or partial matches are
-handled clearly.
+En la página de guía de una ciudad, el visitante alterna entre un diseño
+**orientado al mapa** (énfasis en exploración geográfica) y un diseño
+**orientado a la información** (énfasis en listados, destacados y lectura). El
+modo activo es evidente y fácil de cambiar.
 
-**Why this priority**: Natural-language-style discovery supports the “modern
-directory” positioning and can be validated with static data before backend
-integration.
+**Por qué esta prioridad**: El doble modo diferencia la guía para quien prefiere
+mapa frente a quien prefiere navegar por contenido, sin duplicar productos.
 
-**Independent Test**: Submit several mocked queries (business name, event type,
-address fragment) and verify displayed results match the mock catalog rules.
+**Prueba independiente**: Desde la URL o estado de la guía de ciudad, alternar
+ambos modos y comprobar que cambia el énfasis del diseño manteniendo el contexto
+de ciudad.
 
-**Acceptance Scenarios**:
+**Escenarios de aceptación**:
 
-1. **Given** the chat interface is open, **When** the visitor asks for a type of
-   result (e.g. a business, an event, an address area), **Then** the system
-   returns relevant mocked items or a clear “no matches” state.
-2. **Given** the visitor refines or follows up in the same thread, **When** they
-   send another message, **Then** responses remain consistent with prior context
-   within the session.
-3. **Given** a query matches multiple categories, **When** results are shown,
-   **Then** the visitor can tell which kind of entity each result represents.
+1. **Dado** que el visitante está en la guía de una ciudad, **cuando** elige el
+   modo orientado al mapa, **entonces** el mapa es el foco principal y la
+   información de apoyo sigue siendo accesible.
+2. **Dado** que el visitante está en la guía de una ciudad, **cuando** elige el
+   modo informativo, **entonces** la información estructurada (secciones,
+   listas, destacados) es lo principal y el mapa queda disponible sin dominar la
+   vista.
+3. **Dado** que el visitante cambia de modo, **cuando** vuelve al modo anterior,
+   **entonces** el contexto de ciudad y los listados mostrados son coherentes (sin
+   datos contradictorios entre modos).
 
 ---
 
-### Edge Cases
+### Historia de usuario 3 - Descubrimiento tipo chat (Prioridad: P3)
 
-- Country explore page has **no cities** in mock data: show an empty state that
-  explains content will appear later (no broken layout).
-- Chat query matches **nothing**: friendly message and suggested example
-  prompts from mock data.
-- Visitor switches city guide mode **rapidly**: UI remains stable; no duplicate
-  or conflicting primary panels.
-- **Very long** city or business names in mocks: layouts do not break critical
-  actions (select city, toggle mode, send chat message).
+El visitante usa una interfaz **conversacional** (estilo chat) para consultar
+**direcciones**, **negocios**, **eventos** y otro contenido de la guía. Los
+resultados provienen del **catálogo y servicios de UBICA** (directorio y guía),
+no de fuentes externas arbitrarias no controladas por el producto. Las
+coincidencias vacías o parciales se comunican con claridad.
 
-## Requirements *(mandatory)*
+**Por qué esta prioridad**: La búsqueda con tono conversacional refuerza el
+posicionamiento de directorio moderno y puede validarse con reglas de producto
+antes de ampliar el alcance.
 
-### UBICA alignment *(when the feature touches public web, guide, map, chat, or domains)*
+**Prueba independiente**: Enviar varias consultas de prueba (nombre de negocio,
+tipo de evento, fragmento de dirección) y verificar que los resultados
+mostrados se alinean con las reglas de inclusión y relevancia definidas para el
+catálogo.
 
-Public URLs introduced for the main page, country explore, and city guide MUST
-remain **crawlable** with sensible **page titles and descriptions**, stable
-**canonical** behavior where duplicate paths could exist, and a documented
-**sitemap/robots** impact for this feature. Map and chat are part of the
-**directory/city guide** experience; mocked data still represents future
-tenant-scoped content, so designs MUST NOT imply cross-city or cross-business
-data leakage in copy or results grouping once real data exists.
+**Escenarios de aceptación**:
 
-### Functional Requirements
+1. **Dado** que la interfaz tipo chat está disponible, **cuando** el visitante
+   pide un tipo de resultado (p. ej. un negocio, un evento, una zona), **entonces**
+   el sistema devuelve ítems relevantes del catálogo o un estado explícito de
+   «sin resultados».
+2. **Dado** que el visitante acota o hace seguimiento en el mismo hilo, **cuando**
+   envía otro mensaje, **entonces** las respuestas son coherentes con el contexto
+   de la sesión.
+3. **Dado** que una consulta coincide con varias categorías, **cuando** se
+   muestran resultados, **entonces** el visitante puede distinguir qué tipo de
+   entidad es cada resultado.
 
-- **FR-001**: The product MUST present a **main landing experience** for UBICA
-  that communicates a modern directory/city-guide value proposition and leads
-  visitors toward geographic exploration.
-- **FR-002**: The product MUST provide a **country explore page** that lists all
-  **available cities** for that country using **mocked data only** (no external
-  data fetches).
-- **FR-003**: Each **city** in the mock set MUST have a **city guide page**
-  reachable from the country explore flow.
-- **FR-004**: Each city guide MUST allow the visitor to **switch** between a
-  **map-oriented** presentation and an **informative-oriented** presentation,
-  with a clear visible control (e.g. toggle, tabs, or equivalent).
-- **FR-005**: The product MUST provide a **chat-like interface** usable from
-  the relevant guide context where visitors can search or ask for **addresses**,
-  **businesses**, **events**, and similar entities supported by the mock catalog.
-- **FR-006**: All **search and browse results** in this feature MUST come from
-  **in-product mock data**; external APIs and live geocoding services are out of
-  scope for this specification.
-- **FR-007**: The visual design MUST feel **sleek, modern, and distinctive**
-  compared to a generic template directory, while remaining readable and
-  accessible for primary tasks (navigate, toggle view, use chat).
-- **FR-008**: The experience MUST be usable on **common mobile and desktop
-  viewport widths** without losing core flows (select city, toggle guide mode,
-  send a chat message).
+---
 
-### Key Entities *(include if feature involves data)*
+### Casos límite
 
-- **Country (mock)**: Display name; collection of cities shown on country
-  explore.
-- **City (mock)**: Name; short description or tagline; link to city guide;
-  optional stats or highlights for informative mode.
-- **Guide item (mock)**: Placemarks or list entries for businesses, events, or
-  address regions; type discriminator; human-readable label; ties to map and/or
-  lists per view mode.
-- **Chat message**: Visitor text and system reply records in the session;
-  references matched mock entities when applicable.
+- La página de país **no tiene ciudades** publicadas: mostrar un estado vacío
+  claro (sin diseño roto) que explique que el contenido llegará o no hay datos en
+  ese país.
+- Una consulta en el chat **no coincide** con nada: mensaje amable y sugerencias
+  de ejemplos de búsqueda acordes al catálogo.
+- El visitante **cambia de modo** mapa/informativo con rapidez: la interfaz
+  permanece estable; sin paneles duplicados o contradictorios.
+- **Nombres muy largos** de ciudad o negocio: el diseño no impide acciones
+  críticas (elegir ciudad, cambiar modo, enviar mensaje en el chat).
+- **Fallo temporal de datos** (catálogo no disponible): mensaje de error o
+  reintento acorde al producto, sin bloquear de forma confusa el resto de la
+  experiencia pública cuando sea posible.
 
-## Success Criteria *(mandatory)*
+## Requisitos *(obligatorio)*
 
-### Measurable Outcomes
+### Alineación UBICA *(cuando afecte web pública, guía, mapa, chat o dominios)*
 
-- **SC-001**: At least **90%** of test participants in a moderated session
-  complete **main → country → chosen city guide** in under **2 minutes** on
-  first visit without guidance.
-- **SC-002**: At least **95%** of attempted **map/informative toggles** on a city
-  guide succeed on first try (visible control, predictable outcome).
-- **SC-003**: For a fixed set of **10 scripted chat queries** against the mock
-  catalog, **100%** return either a correct mocked match or an explicit
-  no-results message (no silent failures or irrelevant placeholders).
-- **SC-004**: **Subjective**: In a design review, at least **4 of 5** stakeholders
-  rate the main and country pages as **“clearly modern / stands out”** versus a
-  generic directory benchmark (binary or Likert scale agreed before review).
+Las URL públicas de la página principal, exploración por país y guía por ciudad
+deben seguir siendo **rastreables** con **títulos y descripciones** razonables,
+comportamiento **canónico** estable ante rutas duplicadas, e impacto documentado
+en **sitemap/robots** para esta funcionalidad. El mapa y el chat forman parte de
+la experiencia de **directorio/guía**; el diseño de resultados y copys debe
+respetar el **ámbito por ciudad y por negocio** (sin dar la impresión de mezclar
+datos entre ciudades o entre negocios cuando exista backend multi-tenant).
 
-## Assumptions
+### Requisitos funcionales
 
-- **One primary mocked country** is sufficient for this feature slice; more
-  countries can reuse the same patterns later.
-- **Mock data** is curated in-product (fixtures or static files); accuracy of
-  real-world geography is not required.
-- **Authentication** is not required for browse, city guide, or chat in this
-  slice.
-- **Language**: primary UI copy is one language (e.g. English or Spanish);
-  localization is out of scope unless already product-wide.
-- **SEO** expectations follow the project constitution for public pages; exact
-  metadata strings may be finalized during implementation planning.
+- **FR-001**: El producto debe ofrecer una **experiencia de entrada principal**
+  para UBICA que comunique una propuesta de valor moderna de directorio y guía
+  urbana y dirija al visitante hacia la exploración por ubicación.
+- **FR-002**: El producto debe ofrecer una **página de exploración por país**
+  que liste todas las **ciudades disponibles** para ese país según el **catálogo
+  de UBICA** (fuente de datos propia del producto).
+- **FR-003**: Cada **ciudad** publicada en el catálogo debe tener una **página
+  de guía** alcanzable desde el flujo de exploración por país.
+- **FR-004**: Cada guía de ciudad debe permitir **alternar** entre presentación
+  **orientada al mapa** y **orientada a la información**, con un control visible
+  (p. ej. interruptor, pestañas o equivalente).
+- **FR-005**: El producto debe ofrecer una **interfaz tipo chat** utilizable en
+  el contexto de la guía donde el visitante pueda buscar o preguntar por
+  **direcciones**, **negocios**, **eventos** y entidades soportadas por el
+  catálogo de la guía.
+- **FR-006**: Los **resultados de búsqueda y navegación** de esta funcionalidad
+  deben obtenerse del **sistema UBICA** (API/servicios del directorio y guía);
+  no se integran **APIs de terceros** como fuente principal de listados o
+  búsqueda de negocios para este alcance, salvo que una especificación posterior
+  lo amplíe de forma explícita.
+- **FR-007**: El diseño visual debe resultar **elegante, moderno y distintivo**
+  frente a un directorio genérico de plantilla, manteniendo legibilidad y
+  accesibilidad para las tareas principales (navegar, cambiar vista, usar el
+  chat).
+- **FR-008**: La experiencia debe ser usable en **anchos típicos de móvil y
+  escritorio** sin perder los flujos esenciales (elegir ciudad, alternar modo de
+  guía, enviar un mensaje en el chat).
+
+### Entidades clave *(si la funcionalidad implica datos)*
+
+- **País**: Nombre visible; conjunto de ciudades mostradas en la exploración por
+  país.
+- **Ciudad**: Nombre; descripción o eslogan; enlace a la guía; datos opcionales
+  para modo informativo (estadísticas, destacados).
+- **Ítem de guía**: Marcadores o entradas de listado para negocios, eventos o
+  zonas; tipo discriminado; etiqueta legible; relación con mapa y/o listas según
+  el modo.
+- **Mensaje de chat**: Texto del visitante y respuesta del sistema en la sesión;
+  referencias a entidades del catálogo cuando aplique.
+
+## Criterios de éxito *(obligatorio)*
+
+### Resultados medibles
+
+- **SC-001**: Al menos el **90 %** de participantes en una sesión moderada
+  completan **inicio → país → guía de ciudad elegida** en menos de **2 minutos**
+  en la primera visita sin ayuda.
+- **SC-002**: Al menos el **95 %** de los intentos de **cambio mapa/informativo**
+  en la guía tienen éxito a la primera (control visible, resultado predecible).
+- **SC-003**: Para un conjunto fijo de **10 consultas guiadas** contra el
+  catálogo acordado, el **100 %** devuelve una coincidencia correcta según las
+  reglas de producto o un mensaje explícito de **sin resultados** (sin fallos
+  silenciosos ni respuestas irrelevantes genéricas).
+- **SC-004**: **Subjetivo**: En una revisión de diseño, al menos **4 de 5**
+  partes interesadas califican las páginas principal y de país como
+  **«claramente modernas / destacan»** frente a un referente de directorio
+  genérico (escala Likert o criterio binario acordado antes de la revisión).
+
+## Supuestos
+
+- Un **país principal** en el lanzamiento es suficiente; otros países pueden
+  reutilizar los mismos patrones.
+- El **catálogo** (países, ciudades, ítems de guía) lo suministra la plataforma
+  UBICA; la exactitud geográfica depende de los datos cargados, no de esta
+  especificación de interfaz.
+- **No se requiere autenticación** para navegar por la guía ni usar el chat en
+  este alcance.
+- **Idioma**: la interfaz principal en un solo idioma (p. ej. español o inglés);
+  la localización multi-idioma queda fuera salvo decisión global del producto.
+- Las expectativas de **SEO** siguen la constitución del proyecto para páginas
+  públicas; los textos exactos de metadatos pueden cerrarse en la planificación
+  de implementación.
+- La **disponibilidad y latencia** del catálogo cumplen niveles acordados en
+  operación; esta especificación no fija SLA numéricos salvo los criterios de
+  éxito anteriores.

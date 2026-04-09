@@ -1,44 +1,40 @@
-# Specification Quality Checklist: Directory explore & city guide (mock data)
+# Lista de comprobación de calidad: Exploración del directorio y guía por ciudad
 
-**Purpose**: Validate specification completeness and quality before proceeding to planning  
-**Created**: 2026-04-09  
-**Feature**: [spec.md](../spec.md)
+**Propósito**: Validar integridad y calidad de la especificación antes de planificar  
+**Creado**: 2026-04-09  
+**Funcionalidad**: [spec.md](../spec.md)
 
-## Content Quality
+## Calidad del contenido
 
-- [x] No implementation details (languages, frameworks, APIs)
-- [x] Focused on user value and business needs
-- [x] Written for non-technical stakeholders
-- [x] All mandatory sections completed
+- [x] Sin detalles de implementación (lenguajes, marcos, APIs)
+- [x] Centrado en valor para el usuario y necesidades de negocio
+- [x] Redactado para perfiles no técnicos
+- [x] Todas las secciones obligatorias completadas
 
-## Requirement Completeness
+## Completitud de requisitos
 
-- [x] No [NEEDS CLARIFICATION] markers remain
-- [x] Requirements are testable and unambiguous
-- [x] Success criteria are measurable
-- [x] Success criteria are technology-agnostic (no implementation details)
-- [x] All acceptance scenarios are defined
-- [x] Edge cases are identified
-- [x] Scope is clearly bounded
-- [x] Dependencies and assumptions identified
+- [x] Sin marcadores [NEEDS CLARIFICATION]
+- [x] Requisitos comprobables y sin ambigüedad
+- [x] Criterios de éxito medibles
+- [x] Criterios de éxito ajenos a la tecnología (sin detalles de implementación)
+- [x] Escenarios de aceptación definidos
+- [x] Casos límite identificados
+- [x] Alcance delimitado con claridad
+- [x] Dependencias y supuestos identificados
 
-## Feature Readiness
+## Preparación de la funcionalidad
 
-- [x] All functional requirements have clear acceptance criteria
-- [x] User scenarios cover primary flows
-- [x] Feature meets measurable outcomes defined in Success Criteria
-- [x] No implementation details leak into specification
+- [x] Cada requisito funcional tiene criterios de aceptación asociados en historias
+- [x] Los escenarios cubren los flujos principales
+- [x] La funcionalidad cumple los resultados medibles de los criterios de éxito
+- [x] No se filtran detalles de implementación en la especificación
 
-## Validation notes (2026-04-09)
+## Notas de validación (2026-04-09)
 
-- Spec avoids frameworks and APIs; mock-data boundary explicit in FR-006 and
-  Assumptions.
-- SC-004 uses a stakeholder design review; SC-001–003 use session/task metrics
-  without naming technologies.
-- UBICA alignment references crawlability and constitution without prescribing
-  stack.
+- Especificación en español; fuente de datos: catálogo UBICA (FR-006), sin obligación de datos mock.
+- SC-004 usa revisión de diseño con partes interesadas; SC-001–SC-003 usan métricas de sesión sin nombrar tecnologías.
+- La alineación UBICA menciona rastreo y constitución sin prescribir stack.
 
-## Notes
+## Notas
 
-- Items marked incomplete require spec updates before `/speckit.clarify` or
-  `/speckit.plan`
+- Los ítems incompletos requieren actualizar el spec antes de `/speckit.clarify` o `/speckit.plan`
