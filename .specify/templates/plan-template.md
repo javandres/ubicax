@@ -54,6 +54,8 @@ Per `.specify/memory/constitution.md` (UBICA):
 - **SEO**: Public-facing work defines crawlable rendering, canonical URLs,
   metadata and structured data for affected page types, sitemap/robots impact,
   and duplicate-URL rules across hosts vs directory paths (per Principle VII).
+- **Mobile**: Visitor-facing UI defines small-viewport behavior, touch targets,
+  and map/chat usability on phones (per Principle VIII).
 
 ## Project Structure
 

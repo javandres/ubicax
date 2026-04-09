@@ -1,13 +1,11 @@
 <!--
 Sync Impact Report
-- Version change: 1.2.0 → 1.2.1
-- Modified: product charter + bounded contexts (re-aligned with VII: SEO in
-  charter; Directory & Website Builder list public SEO explicitly)
-- Principles: unchanged (I–VII)
-- Templates: spec-template.md ✅ (UBICA spec constraints note); tasks-template.md
-  ✅ (foundational SEO task hint); plan-template.md ✅ reviewed, no change;
-  .specify/templates/commands/*.md — N/A
-- Trigger: /speckit.constitution with no new user arguments (validation + sync)
+- Version change: 1.2.1 → 1.3.0
+- Added: VIII. Mobile-friendly public experience (NON-NEGOTIABLE)
+- Modified: charter; II (Next.js bullet); V MVP; bounded contexts Directory;
+  Quality bar; Governance PR review; deployment I–VIII
+- Templates: plan-template.md ✅ Constitution Check (mobile gate)
+- spec/plan/tasks for 001-directory-explore-ui ✅ aligned in same change set
 - Follow-up TODOs: none
 -->
 
@@ -17,8 +15,9 @@ UBICA is a **city guide and business directory** built around a **map** and
 **location**: people discover **businesses**, **products**, **services**,
 **events**, and **promotions** near a place, with **strong search**, a
 **spatial** data model, and **SEO** so public pages are discoverable in search
-engines. Multi-tenant business sites and chat remain in scope; directory and
-discovery are equally constitutional.
+engines. The product MUST be **friendly to mobile devices** (small screens and
+touch) for visitor-facing experiences. Multi-tenant business sites and chat
+remain in scope; directory and discovery are equally constitutional.
 
 ## Core Principles
 
@@ -41,7 +40,8 @@ exception:
 
 - **Web (Next.js)**: public directory and **map-first city guide**, business
   detail, search UX, auto-generated business sites, owner dashboard, chat
-  widget; host- and path-based routing.
+  widget; host- and path-based routing; **responsive, touch-usable UI** for
+  public and owner flows (see Principle VIII).
 - **API (NestJS)**: authentication, businesses, catalog/discovery, website
   config, domains, chat sessions, analytics, admin; all business rules that
   need a trusted backend.
@@ -81,8 +81,9 @@ profiles, **location-aware discovery** (e.g. viewport / radius / “near me” u
 PostGIS), **search** that combines text relevance with geo context,
 **SEO fundamentals** for indexable public pages (see Principle VII), contextual
 chatbot, simple template-based auto-generated site, automatic subdomain, basic
-owner panel, and a small set of templates (e.g. two to three). Prefer SSR/ISR
-with explicit cache and invalidation over full static HTML per tenant in V1.
+owner panel, and a small set of templates (e.g. two to three). Public flows
+MUST meet **Principle VIII** (mobile-friendly). Prefer SSR/ISR with explicit
+cache and invalidation over full static HTML per tenant in V1.
 
 **Product catalog in the guide** MUST model at least **businesses** and their
 **products** and **services** as discoverable from the map and search;
@@ -135,6 +136,19 @@ MUST call out which public page types carry which schema.
 **Rationale**: Organic search is a primary growth channel for a city guide;
 client-only shells and missing metadata directly hurt the product.
 
+### VIII. Mobile-friendly public experience (NON-NEGOTIABLE for visitor-facing web)
+
+Surfaces used by **visitors** without assuming a desktop—**directory**, **city
+guide**, **map**, **search**, **chat entry points**, and **auto-generated
+business sites**—MUST be **usable on common phone viewports** and **touch**
+interaction: primary content readable without forced horizontal scroll; controls
+for core tasks (navigate, search, toggle views, send chat, use the map) MUST have
+**adequate tap targets** and spacing; maps and overlays MUST remain operable on
+touch (pan/zoom, closing panels) without breaking layout.
+
+**Rationale**: City-guide traffic is predominantly mobile; a desktop-only
+experience fails the product promise.
+
 ## System Architecture & Bounded Contexts
 
 Work MUST remain traceable to these bounded contexts:
@@ -142,7 +156,7 @@ Work MUST remain traceable to these bounded contexts:
 - **Directory & city guide**: map UX, catalog of businesses, **products**,
   **services**, **events**, **promotions**, categories, **spatial queries**,
   **search** and ranking, **public SEO** for list/detail and guide URLs,
-  analytics for discovery.
+  **mobile-friendly** layouts and touch behavior, analytics for discovery.
 - **Business Profile**: entity, media, products, services, FAQs, hours,
   location for PostGIS.
 - **Website Builder** (templates, branding, publish, domains, **SEO** for
@@ -157,7 +171,7 @@ config, prompts, website rendering, and chatbot core as the codebase matures.
 **Deployment baseline** (recommended): Google Cloud—e.g. Cloud Run for web, API,
 and worker; managed PostgreSQL with PostGIS; object storage bucket; Secret
 Manager; load balancer and DNS for wildcard subdomains and custom domains. Plans
-MAY adjust cloud details; they MUST still satisfy principles I–VII.
+MAY adjust cloud details; they MUST still satisfy principles I–VIII.
 
 ## Quality & Compliance Bar
 
@@ -176,6 +190,9 @@ MAY adjust cloud details; they MUST still satisfy principles I–VII.
 - Performance: use **cache keys** scoped by `business_id`, **map tile or bbox**,
   and/or host where applicable; **invalidate** on business, listing, event, or
   promotion updates that affect discovery or public rendering.
+- Visitor-facing features MUST document **mobile verification**: target
+  viewports (e.g. narrow phone width), touch targets, and map/chat behavior on
+  small screens (Principle VIII).
 
 ## Governance
 
@@ -188,7 +205,9 @@ typos, non-semantic clarifications.
 
 All significant changes SHOULD be reviewed for impact on templates under
 `.specify/templates/` and on in-flight specs. PR reviewers MUST verify tenant
-isolation, site/chat scoping, **geo/search correctness**, and **SEO** (no
-regressions to indexability or canonical behavior) for features in scope.
+isolation, site/chat scoping, **geo/search correctness**, **SEO** (no
+regressions to indexability or canonical behavior), and **mobile-friendly UX**
+(no regressions to touch usability or small-viewport layouts on public flows)
+for features in scope.
 
-**Version**: 1.2.1 | **Ratified**: 2026-04-09 | **Last Amended**: 2026-04-09
+**Version**: 1.3.0 | **Ratified**: 2026-04-09 | **Last Amended**: 2026-04-09

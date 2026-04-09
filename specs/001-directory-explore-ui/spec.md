@@ -24,8 +24,10 @@ guía de una ciudad concreta sin depender del modo mapa ni del chat.
 **Escenarios de aceptación**:
 
 1. **Dado** que el visitante está en la página principal, **cuando** recorre la
-   pantalla, **entonces** ve una presentación moderna y distintiva de UBICA como
-   directorio y guía urbana y un camino claro hacia la exploración por ubicación.
+   pantalla (incluido en **viewport móvil**), **entonces** ve una presentación
+   moderna y distintiva de UBICA como directorio y guía urbana y un camino claro
+   hacia la exploración por ubicación sin depender solo de interacciones de
+   escritorio.
 2. **Dado** que el visitante elige explorar por país, **cuando** ve la página de
    exploración del país, **entonces** ve todas las ciudades ofrecidas para ese
    país con información suficiente para elegir una.
@@ -53,7 +55,8 @@ de ciudad.
 
 1. **Dado** que el visitante está en la guía de una ciudad, **cuando** elige el
    modo orientado al mapa, **entonces** el mapa es el foco principal y la
-   información de apoyo sigue siendo accesible.
+   información de apoyo sigue siendo accesible, **incluido en dispositivo móvil**
+   con interacción táctil (p. ej. pan/zoom del mapa).
 2. **Dado** que el visitante está en la guía de una ciudad, **cuando** elige el
    modo informativo, **entonces** la información estructurada (secciones,
    listas, destacados) es lo principal y el mapa queda disponible sin dominar la
@@ -86,7 +89,8 @@ catálogo.
 1. **Dado** que la interfaz tipo chat está disponible, **cuando** el visitante
    pide un tipo de resultado (p. ej. un negocio, un evento, una zona), **entonces**
    el sistema devuelve ítems relevantes del catálogo o un estado explícito de
-   «sin resultados».
+   «sin resultados», con **área de entrada y envío usables en pantalla táctil
+   pequeña**.
 2. **Dado** que el visitante acota o hace seguimiento en el mismo hilo, **cuando**
    envía otro mensaje, **entonces** las respuestas son coherentes con el contexto
    de la sesión.
@@ -110,6 +114,9 @@ catálogo.
 - **Fallo temporal de datos** (catálogo no disponible): mensaje de error o
   reintento acorde al producto, sin bloquear de forma confusa el resto de la
   experiencia pública cuando sea posible.
+- **Viewport muy estrecho o teclado virtual** en móvil: el contenido principal y
+  los controles críticos no quedan ocultos de forma permanente; el mapa y el chat
+  siguen siendo accionables.
 
 ## Requisitos *(obligatorio)*
 
@@ -122,6 +129,9 @@ en **sitemap/robots** para esta funcionalidad. El mapa y el chat forman parte de
 la experiencia de **directorio/guía**; el diseño de resultados y copys debe
 respetar el **ámbito por ciudad y por negocio** (sin dar la impresión de mezclar
 datos entre ciudades o entre negocios cuando exista backend multi-tenant).
+La experiencia debe cumplir el **Principio VIII** de la constitución: **usable en
+móvil** (pantallas estrechas y **interacción táctil**) en landing, exploración,
+guía (mapa e informativo) y chat.
 
 ### Requisitos funcionales
 
@@ -149,9 +159,12 @@ datos entre ciudades o entre negocios cuando exista backend multi-tenant).
   frente a un directorio genérico de plantilla, manteniendo legibilidad y
   accesibilidad para las tareas principales (navegar, cambiar vista, usar el
   chat).
-- **FR-008**: La experiencia debe ser usable en **anchos típicos de móvil y
-  escritorio** sin perder los flujos esenciales (elegir ciudad, alternar modo de
-  guía, enviar un mensaje en el chat).
+- **FR-008**: La experiencia debe ser **amigable para dispositivos móviles** y
+  escritorio: **sin scroll horizontal obligatorio** en el contenido principal;
+  **objetivos táctiles** adecuados para las acciones esenciales; flujos completos
+  en **anchos típicos de smartphone** (elegir ciudad, alternar modo de guía,
+  usar el mapa con gestos táctiles, enviar mensajes en el chat). Cumple el
+  **Principio VIII** de la constitución UBICA.
 
 ### Entidades clave *(si la funcionalidad implica datos)*
 
@@ -182,6 +195,10 @@ datos entre ciudades o entre negocios cuando exista backend multi-tenant).
   partes interesadas califican las páginas principal y de país como
   **«claramente modernas / destacan»** frente a un referente de directorio
   genérico (escala Likert o criterio binario acordado antes de la revisión).
+- **SC-005**: En prueba moderada en **dispositivo móvil real o emulación**
+  (viewport estrecho), al menos **90 %** de participantes completan **elegir
+  ciudad desde explore → abrir guía → alternar modo mapa/info → enviar un
+  mensaje en el chat** sin ayuda externa (criterio de usabilidad móvil).
 
 ## Supuestos
 
@@ -200,3 +217,5 @@ datos entre ciudades o entre negocios cuando exista backend multi-tenant).
 - La **disponibilidad y latencia** del catálogo cumplen niveles acordados en
   operación; esta especificación no fija SLA numéricos salvo los criterios de
   éxito anteriores.
+- Los navegadores móviles objetivo son los **actuales en iOS Safari y Chrome
+  Android**; no se exige soporte de navegadores legacy en móvil.

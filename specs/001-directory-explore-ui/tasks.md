@@ -8,7 +8,11 @@
 
 **Prerequisites**: `plan.md`, `spec.md`
 
-**Tests**: No solicitados en el spec; esta lista no incluye tareas de test automatizado.
+**ORM**: **Drizzle ORM** (`drizzle-orm`) con **drizzle-kit** para migraciones SQL y driver **`postgres`** o **`pg`** según el estándar del repo.
+
+**Constitución**: Las tareas de front deben respetar el **Principio VIII** (UX **móvil y táctil**) en paralelo a SEO (VII).
+
+**Tests**: No hay tests automatizados obligatorios; el spec define **SC-005** (moderado en móvil).
 
 **Organización**: Fases por historia de usuario (US1 P1, US2 P2, US3 P3) para permitir entrega y prueba independiente.
 
@@ -21,8 +25,8 @@
 
 **Purpose**: Monorepo mínimo UBICA (`apps/web`, `apps/api`) alineado al plan.
 
-- T001 Crear workspaces en la raíz del repo: `package.json` con workspaces y/o `pnpm-workspace.yaml` incluyendo `apps/web`, `apps/api` y opcionalmente `packages/types` 
-- `T002 Configurar Turborepo monorepo`
+- T001 Crear workspaces en la raíz del repo: `package.json` con workspaces y `pnpm-workspace.yaml` / npm workspaces incluyendo `apps/web`, `apps/api` y opcionalmente `packages/types`
+- T002 Configurar **Turborepo** (`turbo.json` en la raíz) con pipelines `dev`/`build`/`lint` para `web` y `api`
 - T003 Inicializar **Next.js** (App Router, TypeScript) en `apps/web/`
 - T004 Inicializar **NestJS** en `apps/api/` con estructura modular estándar (`src/main.ts`, `src/app.module.ts`)
 - T005 [P] Añadir configuración TypeScript compartida en `tsconfig.base.json` en la raíz y referencias desde `apps/web/tsconfig.json` y `apps/api/tsconfig.json`
@@ -32,22 +36,22 @@
 
 ## Phase 2: Foundational (bloqueante para todas las historias)
 
-**Purpose**: Base de datos PostGIS, persistencia del directorio, API de lectura mínima y cliente web.
+**Purpose**: Base de datos PostGIS, persistencia con **Drizzle**, API de lectura mínima y cliente web.
 
 **⚠️ CRITICAL**: Ninguna historia de usuario puede completarse hasta terminar esta fase (salvo tareas marcadas [P] donde aplique).
 
-- T006 Añadir `docker-compose.yml` en la raíz con servicio **PostgreSQL 15+** e imagen o script que habilite extensión **PostGIS** (o documentar comando `CREATE EXTENSION postgis` en `specs/001-directory-explore-ui/quickstart.md`)
-- T007 Definir esquema y migraciones iniciales para `countries`, `cities`, `guide_items` según `specs/001-directory-explore-ui/data-model.md` (p. ej. `apps/api/prisma/schema.prisma` + `apps/api/prisma/migrations/` **o** migraciones SQL equivalentes en `apps/api/src/database/migrations/`)
-- T008 Implementar capa de acceso a datos (PrismaService / TypeORM / Drizzle) en `apps/api/src/` y registrar módulo global de base de datos
-- T009 Crear `DirectoryModule` en `apps/api/src/directory/directory.module.ts` importado desde `apps/api/src/app.module.ts`
-- T010 Implementar `GET /v1/directory/countries` y `GET /v1/directory/countries/:countryCode/cities` en `apps/api/src/directory/directory.controller.ts` y `directory.service.ts` según `specs/001-directory-explore-ui/contracts/api-directorio-guia.md` (solo ciudades/ países publicados)
-- T011 Implementar `GET /v1/directory/cities/by-slug/:countryCode/:citySlug` en `apps/api/src/directory/directory.service.ts` devolviendo 404 si no existe o no está publicada
-- T012 Implementar `GET /v1/directory/cities/:cityId/guide-items` con paginación (`limit`/`cursor`) y **filtro estricto por `city_id`** en `apps/api/src/directory/directory.service.ts`
-- T013 Configurar validación global (`ValidationPipe`) y filtro de excepciones JSON (`code`/`message`) en `apps/api/src/main.ts` y `apps/api/src/common/filters/http-exception.filter.ts`
-- T014 Habilitar **CORS** desde origen del front local hacia la API en `apps/api/src/main.ts`
-- T015 Crear cliente HTTP tipado para el directorio en `apps/web/lib/directory-api.ts` usando `fetch` y `process.env.NEXT_PUBLIC_API_URL`
-- T016 [P] Implementar helpers SEO en `apps/web/lib/seo.ts` y metadatos base en `apps/web/app/layout.tsx` alineados con `specs/001-directory-explore-ui/contracts/rutas-publicas.md` y Principio VII de la constitución
-- T017 [P] Añadir script de **seed** de desarrollo en `apps/api/prisma/seed.ts` (o `apps/api/src/database/seed.ts`) con al menos un país, varias ciudades publicadas e ítems de guía de prueba
+- T007 Añadir `docker-compose.yml` en la raíz con servicio **PostgreSQL 15+** con imagen **PostGIS** (p. ej. `postgis/postgis:16-3.4`) o documentar `CREATE EXTENSION postgis` en `specs/001-directory-explore-ui/quickstart.md`
+- T008 Definir esquema Drizzle en `apps/api/src/db/schema.ts` (tablas `countries`, `cities`, `guide_items` y enums según `specs/001-directory-explore-ui/data-model.md`); añadir `apps/api/drizzle.config.ts` y generar migraciones iniciales con **drizzle-kit** en `apps/api/drizzle/` (o `apps/api/src/db/migrations/`)
+- T009 Implementar cliente de base de datos: instancia Drizzle + pool (`postgres`/`pg`) en `apps/api/src/db/index.ts`, proveedor/módulo NestJS `DbModule` en `apps/api/src/db/db.module.ts` que exporte `DRIZZLE` o el tipo `NodePgDatabase` / `PostgresJsDatabase` inyectable
+- T010 Crear `DirectoryModule` en `apps/api/src/directory/directory.module.ts` importado desde `apps/api/src/app.module.ts` e inyectar el cliente Drizzle en servicios
+- T011 Implementar `GET /v1/directory/countries` y `GET /v1/directory/countries/:countryCode/cities` en `apps/api/src/directory/directory.controller.ts` y `directory.service.ts` con consultas Drizzle (`eq`, `and`, …) según `specs/001-directory-explore-ui/contracts/api-directorio-guia.md` (solo publicados)
+- T012 Implementar `GET /v1/directory/cities/by-slug/:countryCode/:citySlug` en `directory.service.ts` con Drizzle; **404** si no existe o no está publicada
+- T013 Implementar `GET /v1/directory/cities/:cityId/guide-items` con paginación (`limit`/`cursor`) y **filtro estricto por `city_id`** en `directory.service.ts` usando Drizzle
+- T014 Configurar validación global (`ValidationPipe`) y filtro de excepciones JSON (`code`/`message`) en `apps/api/src/main.ts` y `apps/api/src/common/filters/http-exception.filter.ts`
+- T015 Habilitar **CORS** desde origen del front local hacia la API en `apps/api/src/main.ts`
+- T016 Crear cliente HTTP tipado para el directorio en `apps/web/lib/directory-api.ts` usando `fetch` y `process.env.NEXT_PUBLIC_API_URL`
+- T017 [P] Implementar helpers SEO en `apps/web/lib/seo.ts` y metadatos base en `apps/web/app/layout.tsx` (incl. `viewport` y `themeColor` acordes a móvil) alineados con `contracts/rutas-publicas.md`, Principio **VII** (SEO) y **VIII** (móvil)
+- T018 [P] Añadir script de **seed** de desarrollo en `apps/api/src/db/seed.ts` (invocable con `tsx` o script npm) que inserte país, ciudades e ítems de guía con **`db.insert(...)`** de Drizzle; documentar comando en `apps/api/package.json`
 
 **Checkpoint**: API responde países/ciudades/ítems; web puede llamar a la API; SEO base listo.
 
@@ -61,11 +65,11 @@
 
 ### Implementation
 
-- T018 [US1] Implementar landing distintiva en `apps/web/app/page.tsx` con propuesta de valor y CTA hacia exploración por ubicación (FR-001, FR-007)
-- T019 [US1] Implementar `apps/web/app/explore/[countryCode]/page.tsx` que liste ciudades vía API con **estado vacío** si no hay ciudades (FR-002)
-- T020 [US1] Implementar `apps/web/app/guides/[citySlug]/page.tsx` leyendo `countryCode` desde `searchParams` y resolviendo ciudad con `GET .../cities/by-slug/:countryCode/:citySlug`; mostrar nombre, resumen y zona preparada para modos posteriores (FR-003)
-- T021 [US1] Añadir `generateMetadata` en `apps/web/app/page.tsx`, `apps/web/app/explore/[countryCode]/page.tsx` y `apps/web/app/guides/[citySlug]/page.tsx` para título y descripción únicos
-- T022 [US1] Crear componentes de navegación reutilizables en `apps/web/components/directory/CountryCityNav.tsx` enlazando landing → explore → guides con URLs coherentes
+- T019 [US1] Implementar landing distintiva en `apps/web/app/page.tsx` con propuesta de valor y CTA hacia exploración por ubicación (FR-001, FR-007), **layout legible y táctil en móvil** (FR-008)
+- T020 [US1] Implementar `apps/web/app/explore/[countryCode]/page.tsx` que liste ciudades vía API con **estado vacío** si no hay ciudades (FR-002); grid/lista **responsive** sin overflow horizontal en el contenido principal
+- T021 [US1] Implementar `apps/web/app/guides/[citySlug]/page.tsx` leyendo `countryCode` desde `searchParams` y resolviendo ciudad con `GET .../cities/by-slug/:countryCode/:citySlug`; cabecera y contenido **usables en pantalla pequeña** (FR-003, FR-008)
+- T022 [US1] Añadir `generateMetadata` en `apps/web/app/page.tsx`, `apps/web/app/explore/[countryCode]/page.tsx` y `apps/web/app/guides/[citySlug]/page.tsx` para título y descripción únicos
+- T023 [US1] Crear `apps/web/components/directory/CountryCityNav.tsx` con enlaces landing → explore → guides; **objetivos táctiles** adecuados en móvil (Principio VIII)
 
 **Checkpoint**: US1 verificable de extremo a extremo con API + seeds.
 
@@ -79,11 +83,11 @@
 
 ### Implementation
 
-- T023 [P] [US2] Añadir dependencias MapLibre/`react-map-gl` en `apps/web/package.json` y componente `apps/web/components/guide/CityMap.tsx` con carga diferida (`dynamic` de Next)
-- T024 [US2] Implementar `apps/web/components/guide/ViewModeToggle.tsx` sincronizado con `searchParams.view` (`map` | `info`) y `useRouter` desde `apps/web/app/guides/[citySlug]/page.tsx`
-- T025 [US2] Implementar `apps/web/components/guide/CityGuideShell.tsx`: rama **map-led** (mapa protagonista, lista secundaria) usando mismos ítems que `GET guide-items`
-- T026 [US2] En el mismo `CityGuideShell.tsx`, rama **informative-led** (listas/secciones protagonistas, mapa compacto o colapsable)
-- T027 [US2] Pasar GeoJSON o props de marcadores desde ítems con `location` en `apps/web/app/guides/[citySlug]/page.tsx` hacia `CityMap.tsx` (sin fuentes de negocio externas)
+- T024 [P] [US2] Añadir dependencias MapLibre/`react-map-gl` en `apps/web/package.json` y componente `apps/web/components/guide/CityMap.tsx` con carga diferida (`dynamic` de Next)
+- T025 [US2] Implementar `apps/web/components/guide/ViewModeToggle.tsx` sincronizado con `searchParams.view` (`map` | `info`) y `useRouter` desde `apps/web/app/guides/[citySlug]/page.tsx`
+- T026 [US2] Implementar `apps/web/components/guide/CityGuideShell.tsx`: rama **map-led** (mapa protagonista, lista secundaria) usando mismos ítems que `GET guide-items`
+- T027 [US2] En el mismo `CityGuideShell.tsx`, rama **informative-led** (listas/secciones protagonistas, mapa compacto o colapsable)
+- T028 [US2] Pasar GeoJSON o props de marcadores desde ítems con `location` en `apps/web/app/guides/[citySlug]/page.tsx` hacia `CityMap.tsx` (sin fuentes de negocio externas)
 
 **Checkpoint**: US2 verificable en desktop y móvil (FR-008).
 
@@ -97,15 +101,15 @@
 
 ### Implementation
 
-- T028 [US3] Añadir tablas `guide_chat_sessions` y `guide_chat_messages` al esquema y migración en `apps/api/prisma/schema.prisma` (o equivalente) según `specs/001-directory-explore-ui/data-model.md`
-- T029 [US3] Implementar `GuideSearchService` en `apps/api/src/directory/guide-search.service.ts` con búsqueda **acotada a `city_id`** (full-text/`ILIKE` sobre `search_document` o campos indexados)
-- T030 [US3] Exponer `POST /v1/directory/cities/:cityId/guide-search` en `apps/api/src/directory/directory.controller.ts` con cuerpo `{ sessionId?, message, locale? }` y respuesta `{ reply, items, sessionId }` según contrato
-- T031 [US3] Persistir turnos usuario/asistente y `matched_item_ids` en `apps/api/src/directory/guide-search.service.ts`
-- T032 [US3] Implementar `apps/web/components/guide/GuideChatPanel.tsx` (lista de mensajes, input, estados de carga y error)
-- T033 [US3] Integrar `GuideChatPanel` en `apps/web/components/guide/CityGuideShell.tsx` para ambos modos de vista
-- T034 [US3] Mostrar **tipo de entidad** por ítem (`business`, `event`, etc.) en tarjetas de resultados dentro del chat en `apps/web/components/guide/GuideChatPanel.tsx`
-- T035 [US3] Añadir sugerencias de ejemplo cuando no haya coincidencias en `apps/web/components/guide/GuideChatPanel.tsx`
-- T036 [US3] Aplicar **rate limiting** básico al endpoint `guide-search` en `apps/api/src/directory/` (p. ej. `@nestjs/throttler` en el controlador)
+- T029 [US3] Añadir tablas `guide_chat_sessions` y `guide_chat_messages` en `apps/api/src/db/schema.ts` y nueva migración **drizzle-kit** según `specs/001-directory-explore-ui/data-model.md`
+- T030 [US3] Implementar `GuideSearchService` en `apps/api/src/directory/guide-search.service.ts` con búsqueda **acotada a `city_id`** (SQL raw con Drizzle `sql` / `ilike` sobre `search_document` y campos indexados, o `pg_trgm` si se configura)
+- T031 [US3] Exponer `POST /v1/directory/cities/:cityId/guide-search` en `apps/api/src/directory/directory.controller.ts` con cuerpo `{ sessionId?, message, locale? }` y respuesta `{ reply, items, sessionId }` según contrato
+- T032 [US3] Persistir turnos usuario/asistente y `matched_item_ids` en `guide-search.service.ts` con **insert/select Drizzle** sobre las tablas de chat
+- T033 [US3] Implementar `apps/web/components/guide/GuideChatPanel.tsx` (lista, input, envío, estados de carga/error) con **input y botón envío usables con teclado virtual** y táctil (FR-008)
+- T034 [US3] Integrar `GuideChatPanel` en `apps/web/components/guide/CityGuideShell.tsx` para ambos modos de vista
+- T035 [US3] Mostrar **tipo de entidad** por ítem (`business`, `event`, etc.) en tarjetas de resultados dentro del chat en `apps/web/components/guide/GuideChatPanel.tsx`
+- T036 [US3] Añadir sugerencias de ejemplo cuando no haya coincidencias en `apps/web/components/guide/GuideChatPanel.tsx`
+- T037 [US3] Aplicar **rate limiting** básico al endpoint `guide-search` en `apps/api/src/directory/` (p. ej. `@nestjs/throttler` en el controlador)
 
 **Checkpoint**: US3 cumple FR-005/FR-006 y casos límite del spec (vacío, fallo API).
 
@@ -113,12 +117,12 @@
 
 ## Phase 6: Polish & cross-cutting
 
-**Purpose**: SEO operativo, UX de fallos y alineación con documentación.
+**Purpose**: SEO operativo, UX de fallos, **cumplimiento Principio VIII (móvil)** y documentación.
 
-- T037 Implementar `apps/web/app/sitemap.ts` y `apps/web/app/robots.ts` incluyendo `/`, rutas `/explore/[countryCode]` y `/guides/[citySlug]` publicables según `specs/001-directory-explore-ui/contracts/rutas-publicas.md`
-- T038 [P] Añadir `apps/web/app/guides/[citySlug]/loading.tsx` y `apps/web/app/guides/[citySlug]/error.tsx` para fallos de datos y tiempos de carga
-- T039 [P] Revisión responsive (breakpoints) en `apps/web/components/guide/CityGuideShell.tsx` y `apps/web/app/explore/[countryCode]/page.tsx` (FR-008)
-- T040 Actualizar scripts `dev`/`build` en raíz y comprobar que `specs/001-directory-explore-ui/quickstart.md` coincide con los comandos reales del monorepo
+- T038 Implementar `apps/web/app/sitemap.ts` y `apps/web/app/robots.ts` incluyendo `/`, rutas `/explore/[countryCode]` y `/guides/[citySlug]` publicables según `specs/001-directory-explore-ui/contracts/rutas-publicas.md`
+- T039 [P] Añadir `apps/web/app/guides/[citySlug]/loading.tsx` y `apps/web/app/guides/[citySlug]/error.tsx` para fallos de datos y tiempos de carga
+- T040 [P] Auditoría **móvil**: breakpoints, sin scroll horizontal en contenido principal, mapa/chat/toggle táctiles en `CityGuideShell.tsx` y `apps/web/app/explore/[countryCode]/page.tsx` (**FR-008**, **SC-005**)
+- T041 Actualizar scripts `dev`/`build` en raíz (incl. `turbo`), alinear `specs/001-directory-explore-ui/quickstart.md` (comandos + sección **Verificación móvil**) con el monorepo y migraciones Drizzle (`drizzle-kit`)
 
 ---
 
@@ -128,7 +132,7 @@
 
 - **Phase 1** → **Phase 2** → **Phase 3 (US1)** → **Phase 4 (US2)** → **Phase 5 (US3)** → **Phase 6**
 - **US2** depende de datos de guía y página de ciudad de **US1**
-- **US3** depende de **US1** (contexto `cityId`) y del listado de ítems; puede solaparse tras T012 y T020, pero la UI del chat requiere `CityGuideShell` de US2 para integración completa (T033)
+- **US3** depende de **US1** (contexto `cityId`) y del listado de ítems; la UI del chat requiere `CityGuideShell` de **US2** para integración completa (**T034**)
 
 ### User story order
 
@@ -138,9 +142,9 @@
 
 ### Parallel opportunities
 
-- T004, T005, T016, T017 en paralelo tras existir esqueleto de apps.
-- T023 (mapa) puede iniciarse en paralelo a últimos ajustes de US1 si ya hay `guide-items` de prueba.
-- T037–T039 en paralelo entre sí una vez estabilizada la guía.
+- T005, T006, T017, T018 en paralelo tras existir esqueleto de apps.
+- T024 (mapa) puede iniciarse en paralelo a últimos ajustes de US1 si ya hay `guide-items` de prueba.
+- T038–T040 en paralelo entre sí una vez estabilizada la guía.
 
 ---
 
@@ -170,15 +174,17 @@ Task: "ViewModeToggle.tsx en apps/web/components/guide/ViewModeToggle.tsx"
 
 ### Resumen de conteo
 
-
 | Fase                 | Tareas |
 | -------------------- | ------ |
-| Phase 1 Setup        | 5      |
+| Phase 1 Setup        | 6      |
 | Phase 2 Foundational | 12     |
 | Phase 3 US1          | 5      |
 | Phase 4 US2          | 5      |
 | Phase 5 US3          | 9      |
 | Phase 6 Polish       | 4      |
-| **Total**            | **40** |
+| **Total**            | **41** |
 
+### Notas Drizzle
 
+- Scripts típicos en `apps/api/package.json`: `db:generate` (`drizzle-kit generate`), `db:migrate` (`drizzle-kit migrate`), `db:studio` (opcional).
+- Tipos inferidos con `typeof schema` para DTOs internos; validación de entrada con **Zod** + `drizzle-zod` opcional en `packages/schemas`.

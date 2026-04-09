@@ -30,6 +30,16 @@
 - [ ] Títulos de documento distintos por ruta (inspección HTML).  
 - [ ] Simular fallo de API: UI muestra error o reintento sin bloqueo confuso del resto del sitio cuando el spec lo permita.
 
+## Verificación móvil (Principio VIII / SC-005)
+
+Probar en **dispositivo real** o herramientas de desarrollo con viewport estrecho (p. ej. **390×844**):
+
+- [ ] Contenido principal **sin scroll horizontal** forzado.  
+- [ ] Botones y enlaces de flujo crítico con **área táctil** suficiente (p. ej. ≥44×44 px efectivos).  
+- [ ] **Mapa**: pan y zoom con gestos; controles del modo mapa/info alcanzables.  
+- [ ] **Chat**: campo de texto y envío usables con teclado virtual.  
+- [ ] Completar recorrido: explore → guía → toggle mapa/info → mensaje en chat (**SC-005**).
+
 ## Referencias
 
 - Contratos: [contracts/api-directorio-guia.md](./contracts/api-directorio-guia.md), [contracts/rutas-publicas.md](./contracts/rutas-publicas.md).

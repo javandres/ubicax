@@ -2,14 +2,14 @@
 
 **Rama**: `feat/JG/explore-spec` (o `001-directory-explore-ui` según convención Speckit)  
 **Fecha**: 2026-04-09  
-**Última actualización**: 2026-04-09 (alineado con `spec.md` en español y catálogo UBICA)  
+**Última actualización**: 2026-04-09 (catálogo UBICA + **Principio VIII** móvil)  
 **Spec**: [spec.md](./spec.md)
 
 **Entrada**: Especificación `001-directory-explore-ui` + arquitectura UBICA (Next.js, NestJS, PostgreSQL/PostGIS/pgvector, worker de IA, object storage, GCP).
 
 ## Resumen
 
-Este entregable implementa la **experiencia pública** del directorio UBICA descrita en el spec: **landing** distintiva, **exploración por país** con ciudades del **catálogo de la plataforma**, **guía por ciudad** con alternancia **mapa / informativo**, e **interfaz tipo chat** cuyas respuestas se basan en **datos y reglas de UBICA** (API/servicios propios), sin usar APIs de terceros como fuente principal de listados o búsqueda de negocios (**FR-006**).
+Este entregable implementa la **experiencia pública** del directorio UBICA descrita en el spec: **landing** distintiva, **exploración por país** con ciudades del **catálogo de la plataforma**, **guía por ciudad** con alternancia **mapa / informativo**, e **interfaz tipo chat** alimentada por **UBICA** (**FR-006**), con **diseño amigable para móvil y táctil** (**FR-008**, **Principio VIII** de la constitución).
 
 El **front** (`apps/web`, Next.js) obtiene datos mediante **API REST o equivalente** expuesta por **`apps/api`** (NestJS), que lee **PostgreSQL** (con **PostGIS** para geometrías de ciudad y puntos de mapa). El **chat de guía** no sustituye al chatbot multi-tenant por negocio de la constitución: es un **descubrimiento en contexto de ciudad** con búsqueda/emparejamiento servida por la API (texto; evolución posible hacia búsqueda semántica interna con pgvector en el mismo bounded context del directorio).
 
@@ -18,13 +18,13 @@ El **front** (`apps/web`, Next.js) obtiene datos mediante **API REST o equivalen
 | Campo | Valor (este feature) |
 |--------|----------------------|
 | **Lenguaje / runtime** | TypeScript 5.x; Node.js LTS en API y build de Next.js. |
-| **Dependencias principales** | **Next.js** (App Router), **React**; **NestJS**; ORM/migraciones según estándar del repo (p. ej. Prisma, TypeORM, Drizzle); **MapLibre GL** / `react-map-gl` para el mapa (teselas no sustituyen el catálogo de negocios). |
+| **Dependencias principales** | **Next.js** (App Router), **React**; **NestJS**; **Drizzle ORM** + **drizzle-kit**; **MapLibre GL** / `react-map-gl` para el mapa (teselas no sustituyen el catálogo de negocios). |
 | **Almacenamiento** | **PostgreSQL** + **PostGIS** para país/ciudad/ítems de guía y coordenadas; metadatos de medios en BD y binarios en **object storage** cuando aplique a fichas enlazadas. |
-| **Pruebas** | Vitest/Jest + Testing Library (web); Supertest o equivalente (API); contratos acordados en `contracts/`. |
-| **Plataforma** | Web responsive; API desplegable en Cloud Run (u homólogo) según arquitectura objetivo. |
+| **Pruebas** | Vitest/Jest + Testing Library (web); Supertest o equivalente (API); contratos en `contracts/`; validación manual **móvil** (SC-005). |
+| **Plataforma** | Web **mobile-first / responsive**, `viewport` correcto, objetivos táctiles; API desplegable en Cloud Run (u homólogo). |
 | **Tipo de proyecto** | Monorepo: `apps/web`, `apps/api`; paquetes compartidos en `packages/*` (tipos, esquemas). |
 | **Rendimiento** | TTI razonable en rutas públicas; mapa cargado de forma diferida; API con paginación en listados de ciudad. |
-| **Restricciones** | **FR-006**: catálogo y búsqueda desde UBICA; HTML rastreable, metadatos y canonical según constitución (Principio VII). |
+| **Restricciones** | **FR-006**: catálogo UBICA; **FR-008 / Principio VIII**: UX móvil y táctil; HTML rastreable y SEO (Principio VII). |
 | **Escala / alcance** | Al menos un país operativo; varias ciudades; ítems de guía suficientes para pruebas de SC-003. |
 
 **Arquitectura de plataforma (contexto)**:
@@ -48,6 +48,7 @@ El **front** (`apps/web`, Next.js) obtiene datos mediante **API REST o equivalen
 | **Alcance MVP constitucional** | Refuerza directorio y guía con mapa y SEO; encaja como parte del MVP mayor de UBICA. |
 | **Mapa y búsqueda** | **PostGIS** para geometrías y “cerca de” cuando se implemente en API; criterios de ranking documentados en `research.md` / contratos. |
 | **SEO** | `generateMetadata`, canonical, sitemap y robots según `contracts/rutas-publicas.md` y Principio VII. |
+| **Móvil** | Layouts fluidos, sin scroll horizontal en contenido principal, mapa/chat usables con tacto, CTA y toggle accesibles en ≤390px (Principio VIII). |
 
 **Post-diseño**: sin violaciones; **tabla de complejidad** vacía salvo que el equipo acorte temporalmente el alcance (documentar entonces en una nota de release, no como norma del spec).
 

@@ -71,7 +71,8 @@ Examples of foundational tasks (adjust based on your project):
 - [ ] T008 Configure error handling and logging infrastructure
 - [ ] T009 Setup environment configuration management
 - [ ] T009b [P] For new public routes/pages: metadata, canonical, and
-  sitemap/robots impact per constitution (Principle VII)
+  sitemap/robots impact per constitution (Principle VII); viewport and touch
+  usability for visitor flows (Principle VIII)
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 

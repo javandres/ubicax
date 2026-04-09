@@ -31,7 +31,7 @@
 
 ## Notas de validación (2026-04-09)
 
-- Especificación en español; fuente de datos: catálogo UBICA (FR-006), sin obligación de datos mock.
+- Especificación en español; catálogo UBICA (FR-006); **FR-008** y **SC-005** cubren móvil (Principio VIII).
 - SC-004 usa revisión de diseño con partes interesadas; SC-001–SC-003 usan métricas de sesión sin nombrar tecnologías.
 - La alineación UBICA menciona rastreo y constitución sin prescribir stack.
 

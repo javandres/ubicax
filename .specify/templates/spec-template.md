@@ -86,8 +86,9 @@
 
 Tie functional requirements to `.specify/memory/constitution.md`: **tenant**
  isolation (`business_id`), **site resolution** (host/slug), **geo and
- directory search** where listings or map matter, and **SEO** (crawlable pages,
- canonical URLs, metadata, sitemap/robots) for any new or changed public URLs.
+ directory search** where listings or map matter, **SEO** (crawlable pages,
+ canonical URLs, metadata, sitemap/robots), and **mobile-friendly public UX**
+ (small viewports, touch) for visitor-facing surfaces (Principle VIII).
 
 ### Functional Requirements
 

@@ -52,3 +52,10 @@
 
 | Decisión | API devuelve **códigos y mensajes** explícitos para “sin ciudades”, “ciudad no encontrada”, “sin resultados de búsqueda” y **5xx** con política de reintento en el cliente (**casos límite** del spec). |
 |----------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+
+## 8. Móvil y táctil (Principio VIII)
+
+| Decisión | **Mobile-first** en CSS (Tailwind breakpoints `sm:`+); `viewport` en layout; controles de flujo crítico con altura mínima táctil (~44px); mapa con `touch-action` y contenedor de altura fija o `min-h` en móvil para evitar mapas inutilizables. |
+|----------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Fundamento** | Constitución **VIII** y **SC-005**; la guía urbana se usa mayoritariamente en teléfono. |
+| **Alternativas** | Solo desktop-first (rechazado). |
