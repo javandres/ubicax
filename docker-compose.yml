@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: ubicax
+      POSTGRES_PASSWORD: ubicax
+      POSTGRES_DB: ubicax
+    ports:
+      - "5433:5432"
+    volumes:
+      - ubicax_pg_data:/var/lib/postgresql/data
+
+volumes:
+  ubicax_pg_data:
